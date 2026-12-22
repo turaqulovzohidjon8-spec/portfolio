@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=4" />
+  <link rel="stylesheet" href="/css/styles.css?v=6" />
   <script>
     try {
       const saved = localStorage.getItem('portfolio-theme');
@@ -45,6 +45,15 @@
       </nav>
 
       <div class="header-actions">
+        <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Buyruqlar paneli (Ctrl+K)" title="Qidiruv (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Qidirish</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Mavzuni almashtirish" title="Mavzuni almashtirish">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
@@ -78,7 +87,8 @@
 
   <main>
     <!-- Hero -->
-    <section class="section section--hero">
+    <section class="section section--hero" id="heroSection">
+      <div class="hero-blueprint" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="reveal">
           <div class="availability">
@@ -110,7 +120,7 @@
 
         <!-- Senior System Terminal Preview -->
         <div class="reveal">
-          <div class="terminal">
+          <div class="terminal" id="heroTerminal">
             <div class="terminal-bar">
               <div class="terminal-tabs" role="tablist" aria-label="Tizim ko‘rinishi">
                 <button class="terminal-tab is-active" type="button" role="tab" aria-selected="true" data-preview="bot">telegram</button>
@@ -195,8 +205,8 @@
             </div>
 
             <div class="terminal-foot">
-              <span>POST /api/contact → 200 OK</span>
-              <span>asia-tashkent</span>
+              <span id="terminalLog">POST /api/contact → 200 OK</span>
+              <button type="button" class="sim-btn" id="simulatePingBtn">test ping →</button>
             </div>
           </div>
         </div>
@@ -311,27 +321,16 @@
 
     <!-- Aloqa -->
     <section class="section section--contact" id="aloqa">
-      <div class="container">
-        <div class="contact-layout">
-          <div class="reveal">
-            <div class="section-label"><span>06</span> / Aloqa</div>
-            <h2 class="section-title">Loyihangizni boshlaymizmi?</h2>
-            <p class="section-desc">
-              Formani to‘ldiring — so‘rov soniyalar ichida to‘g‘ridan-to‘g‘ri Telegram’imga yetib boradi.
-            </p>
+      <div class="container contact-centered">
+        <div class="section-head reveal" style="margin-inline:auto;text-align:center;">
+          <div class="section-label"><span>06</span> / Aloqa</div>
+          <h2 class="section-title">Loyihangizni boshlaymizmi?</h2>
+          <p class="section-desc" style="margin-inline:auto;">
+            Formani to‘ldiring — so‘rov soniyalar ichida to‘g‘ridan-to‘g‘ri Telegram’imga yetib boradi.
+          </p>
+        </div>
 
-            <div class="contact-list" id="contactCards"></div>
-
-            <div class="security-note">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <path d="m9 12 2 2 4-4"></path>
-              </svg>
-              <span>Ma’lumotlaringiz himoyalangan va uchinchi shaxslarga berilmaydi.</span>
-            </div>
-          </div>
-
-          <div class="form-card reveal">
+        <div class="form-card reveal">
             <form id="contactForm" novalidate>
               <div class="hp-field" aria-hidden="true">
                 <label for="website">Website</label>
@@ -398,7 +397,6 @@
 
               <div class="form-feedback" id="formFeedback" role="status" aria-live="polite" hidden></div>
             </form>
-          </div>
         </div>
       </div>
     </section>
@@ -430,9 +428,24 @@
     </div>
   </div>
 
+  <!-- Command Palette (Ctrl+K) -->
+  <div class="cmd-backdrop" id="cmdModal" hidden role="dialog" aria-modal="true" aria-label="Tezkor buyruqlar">
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="cmdInput" placeholder="Bo‘lim yoki amal qidiring..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmdList" role="listbox"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="/js/data.js?v=4"></script>
-  <script src="/js/app.js?v=4"></script>
+  <script src="/js/data.js?v=6"></script>
+  <script src="/js/app.js?v=6"></script>
 </body>
 </html>

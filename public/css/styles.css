@@ -1270,7 +1270,261 @@ button:focus-visible {
   max-width: 62ch;
 }
 
+/* Hero Blueprint Grid Spotlight */
+.section--hero {
+  position: relative;
+  overflow: hidden;
+  border-top: 0;
+  padding: clamp(3.6rem, 7.5vw, 6.2rem) 0 clamp(3.2rem, 5.5vw, 4.8rem);
+}
+
+.hero-blueprint {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(460px circle at var(--hx, 62%) var(--hy, 42%), rgba(0, 0, 0, 0.9), transparent 76%);
+  -webkit-mask-image: radial-gradient(460px circle at var(--hx, 62%) var(--hy, 42%), rgba(0, 0, 0, 0.9), transparent 76%);
+  opacity: 0.7;
+}
+
+/* Command Palette Trigger in Header */
+.cmd-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 34px;
+  padding: 0 0.55rem 0 0.65rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--bg-subtle);
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.cmd-trigger:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.cmd-trigger svg {
+  width: 13px;
+  height: 13px;
+}
+
+.cmd-trigger kbd,
+.cmd-input-row kbd {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  padding: 0.12rem 0.36rem;
+  border-radius: 5px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  color: var(--text-muted);
+}
+
+/* Command Palette Modal */
+.cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(8px);
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  padding: 12vh 1rem 2rem;
+}
+
+.cmd-backdrop[hidden] { display: none; }
+
+.cmd-dialog {
+  width: min(100%, 540px);
+  border-radius: var(--r-md);
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+}
+
+.cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.cmd-input-row svg {
+  width: 16px;
+  height: 16px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.cmd-input-row input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font-size: 0.94rem;
+  color: var(--text);
+}
+
+.cmd-list {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 0.45rem;
+  display: grid;
+  gap: 2px;
+}
+
+.cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.78rem;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  text-align: left;
+  color: var(--text-2);
+  font-size: 0.87rem;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.cmd-item:hover,
+.cmd-item.is-selected {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.cmd-item small {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-dim);
+}
+
+/* Terminal 3D Depth + Specular Top Edge + Live Ping Button */
+.terminal {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.terminal::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 10%, var(--accent-line) 50%, transparent 90%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sim-btn {
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.22rem 0.55rem;
+  border-radius: 5px;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.sim-btn:hover {
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.sim-btn:active {
+  transform: scale(0.96);
+}
+
+/* Crisp Schematic Mini-Preview inside Project Case Cards */
+.project-schematic {
+  position: relative;
+  height: 92px;
+  margin-bottom: 1.05rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: var(--code-bg);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.2s ease;
+}
+
+.project-card:hover .project-schematic {
+  border-color: var(--accent-line);
+}
+
+.project-schematic svg {
+  width: 100%;
+  height: 100%;
+  color: var(--text-dim);
+  transition: color 0.22s ease, transform 0.28s ease;
+}
+
+.project-card:hover .project-schematic svg {
+  color: var(--accent);
+  transform: scale(1.03);
+}
+
+/* Subtle Emerald Accent Highlight on Service Card Hover */
+.service-card::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+}
+
+.service-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* Hero Display Shimmer Accent */
+.hero-title .accent-underline {
+  background: linear-gradient(95deg, var(--text) 0%, var(--accent-bright) 50%, var(--text) 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-decoration: none;
+  animation: textShimmer 7s ease-in-out infinite;
+}
+
+@keyframes textShimmer {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+@media (max-width: 860px) {
+  .cmd-trigger { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .accent-underline { animation: none; background: none; color: var(--accent-bright); }
+  .terminal { transform: none !important; }
+}
+
 /* Contact */
+.contact-centered {
+  max-width: 680px;
+}
+
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);

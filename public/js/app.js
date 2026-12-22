@@ -207,6 +207,38 @@
     });
   }
 
+  const SCHEMATICS = {
+    miniapp: `<svg viewBox="0 0 280 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="92" y="10" width="96" height="72" rx="10" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/>
+      <rect x="102" y="20" width="76" height="22" rx="4" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+      <rect x="102" y="48" width="35" height="24" rx="4" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+      <rect x="143" y="48" width="35" height="24" rx="4" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+      <line x1="20" y1="46" x2="86" y2="46" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="3 3"/>
+      <line x1="194" y1="46" x2="260" y2="46" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="3 3"/>
+      <circle cx="86" cy="46" r="2.5" fill="currentColor"/>
+      <circle cx="194" cy="46" r="2.5" fill="currentColor"/>
+    </svg>`,
+    bot: `<svg viewBox="0 0 280 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="24" y="30" width="58" height="32" rx="6" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/>
+      <rect x="111" y="24" width="58" height="44" rx="7" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.2"/>
+      <rect x="198" y="30" width="58" height="32" rx="6" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/>
+      <line x1="82" y1="46" x2="111" y2="46" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2"/>
+      <line x1="169" y1="46" x2="198" y2="46" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2"/>
+      <circle cx="140" cy="46" r="6" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="140" cy="46" r="2" fill="currentColor"/>
+    </svg>`,
+    loyiha: `<svg viewBox="0 0 280 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="44" y="14" width="192" height="64" rx="7" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/>
+      <line x1="44" y1="28" x2="236" y2="28" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+      <circle cx="56" cy="21" r="2" fill="currentColor" fill-opacity="0.5"/>
+      <circle cx="64" cy="21" r="2" fill="currentColor" fill-opacity="0.5"/>
+      <rect x="56" y="37" width="44" height="32" rx="4" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+      <rect x="108" y="37" width="116" height="13" rx="3" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+      <rect x="108" y="56" width="76" height="13" rx="3" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+      <rect x="190" y="56" width="34" height="13" rx="3" fill="currentColor" fill-opacity="0.22"/>
+    </svg>`,
+  };
+
   function renderProjects(filter = 'all') {
     const grid = document.getElementById('projectsGrid');
     const items =
@@ -216,6 +248,7 @@
       .map(
         (p, idx) => `
           <button type="button" class="project-card" data-project-id="${esc(p.id)}">
+            <div class="project-schematic">${SCHEMATICS[p.category] || SCHEMATICS.loyiha}</div>
             <div class="project-meta">
               <span class="project-case">CASE ${pad(idx + 1)} · ${esc(p.year)}</span>
               <span class="project-cat">${esc(p.categoryLabel)}</span>
@@ -355,74 +388,6 @@
 
     const fab = document.getElementById('fabTelegram');
     if (fab && tgUser) fab.href = tgLink;
-
-    const items = [
-      {
-        label: 'telegram',
-        value: tgUser ? `@${tgUser}` : 'Kiritilmagan',
-        copy: tgUser ? `@${tgUser}` : '',
-        href: tgLink,
-        icon: 'telegram',
-      },
-      {
-        label: 'telefon',
-        value: data.contacts.phone,
-        copy: data.contacts.phone,
-        href: `tel:${data.contacts.phone.replace(/\s+/g, '')}`,
-        icon: 'phone',
-      },
-      {
-        label: 'email',
-        value: data.contacts.email,
-        copy: data.contacts.email,
-        href: `mailto:${data.contacts.email}`,
-        icon: 'mail',
-      },
-      {
-        label: 'ish vaqti',
-        value: data.contacts.workHours,
-        copy: '',
-        href: '',
-        icon: 'clock',
-      },
-    ];
-
-    const container = document.getElementById('contactCards');
-    container.innerHTML = items
-      .map((item) => {
-        const valueHtml = item.href
-          ? `<a href="${esc(item.href)}" target="${item.href.startsWith('http') ? '_blank' : '_self'}" rel="noopener noreferrer"><strong>${esc(item.value)}</strong></a>`
-          : `<strong>${esc(item.value)}</strong>`;
-
-        return `
-          <div class="contact-row">
-            <div class="contact-row__left">
-              <div class="contact-row__icon">${ICONS[item.icon]}</div>
-              <div>
-                <small>${esc(item.label)}</small>
-                ${valueHtml}
-              </div>
-            </div>
-            ${
-              item.copy
-                ? `<button type="button" class="copy-btn" data-copy="${esc(item.copy)}">copy</button>`
-                : ''
-            }
-          </div>`;
-      })
-      .join('');
-
-    container.querySelectorAll('[data-copy]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const text = btn.getAttribute('data-copy');
-        try {
-          await navigator.clipboard.writeText(text);
-          showToast(`Copied: ${text}`);
-        } catch {
-          showToast(text);
-        }
-      });
-    });
 
     const footerLinks = [];
     if (tgUser) {
@@ -603,8 +568,125 @@
     animateCounters();
   }
 
+  // Hero blueprint spotlight + Terminal 3D tilt + Live ping simulator
+  function setupHeroMotion() {
+    const hero = document.getElementById('heroSection');
+    const terminal = document.getElementById('heroTerminal');
+    const simBtn = document.getElementById('simulatePingBtn');
+    const logEl = document.getElementById('terminalLog');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (hero && finePointer && !reduced) {
+      hero.addEventListener('pointermove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        hero.style.setProperty('--hx', `${e.clientX - rect.left}px`);
+        hero.style.setProperty('--hy', `${e.clientY - rect.top}px`);
+      });
+    }
+
+    if (terminal && finePointer && !reduced) {
+      terminal.addEventListener('pointermove', (e) => {
+        const r = terminal.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 5;
+        terminal.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      });
+      terminal.addEventListener('pointerleave', () => {
+        terminal.style.transform = '';
+      });
+    }
+
+    if (simBtn && logEl) {
+      simBtn.addEventListener('click', async () => {
+        simBtn.disabled = true;
+        logEl.textContent = 'GET /api/health → yuborilmoqda...';
+        const t0 = performance.now();
+        try {
+          const base = (data.apiBaseUrl || '').replace(/\/+$/, '');
+          const res = await fetch(`${base}/api/health`);
+          const ms = Math.round(performance.now() - t0);
+          logEl.textContent = res.ok
+            ? `GET /api/health → 200 OK (${ms} ms)`
+            : `GET /api/health → ${res.status} (${ms} ms)`;
+          showToast(`Server javob berdi: ${ms} ms`);
+        } catch {
+          logEl.textContent = 'Offline demo (lokal server yoqilmagan)';
+        } finally {
+          simBtn.disabled = false;
+        }
+      });
+    }
+  }
+
+  // Command Palette (Ctrl+K)
+  function setupCommandPalette() {
+    const trigger = document.getElementById('cmdTrigger');
+    const modal = document.getElementById('cmdModal');
+    const input = document.getElementById('cmdInput');
+    const list = document.getElementById('cmdList');
+    if (!modal || !input || !list) return;
+
+    const tgUser = (data.contacts.telegramUsername || '').replace(/^@/, '');
+    const actions = [
+      { label: 'Men haqimda', hint: '01', run: () => document.getElementById('haqimda').scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Xizmatlar', hint: '02', run: () => document.getElementById('xizmatlar').scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Portfolio / Loyihalar', hint: '03', run: () => document.getElementById('loyihalar').scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Ish jarayoni', hint: '04', run: () => document.getElementById('jarayon').scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'FAQ — Savol-javob', hint: '05', run: () => document.getElementById('savollar').scrollIntoView({ behavior: 'smooth' }) },
+      { label: 'Buyurtma: Veb-loyiha yasash', hint: 'order', run: () => selectServiceAndScroll('loyiha') },
+      { label: 'Buyurtma: Telegram bot yasash', hint: 'order', run: () => selectServiceAndScroll('bot') },
+      { label: 'Buyurtma: Mini App yasash', hint: 'order', run: () => selectServiceAndScroll('miniapp') },
+      { label: 'Dark / Light mavzuni almashtirish', hint: 'theme', run: () => document.getElementById('themeToggle').click() },
+      ...(tgUser
+        ? [{ label: `Telegram’da ochish (@${tgUser})`, hint: 'link', run: () => window.open(`https://t.me/${encodeURIComponent(tgUser)}`, '_blank', 'noopener') }]
+        : []),
+    ];
+
+    function render(query = '') {
+      const q = query.trim().toLowerCase();
+      const filtered = actions.filter((a) => !q || a.label.toLowerCase().includes(q) || a.hint.includes(q));
+      list.innerHTML = filtered
+        .map((a, idx) => `<button type="button" class="cmd-item ${idx === 0 ? 'is-selected' : ''}" data-cmd-idx="${idx}"><span>${esc(a.label)}</span><small>${esc(a.hint)}</small></button>`)
+        .join('') || '<div class="cmd-item" style="opacity:0.6;">Hech narsa topilmadi</div>';
+
+      list.querySelectorAll('[data-cmd-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = filtered[Number(btn.getAttribute('data-cmd-idx'))];
+          close();
+          if (item) item.run();
+        });
+      });
+    }
+
+    function open() {
+      modal.hidden = false;
+      input.value = '';
+      render('');
+      setTimeout(() => input.focus(), 10);
+    }
+
+    function close() {
+      modal.hidden = true;
+    }
+
+    if (trigger) trigger.addEventListener('click', open);
+    input.addEventListener('input', () => render(input.value));
+    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        modal.hidden ? open() : close();
+      } else if (e.key === 'Escape' && !modal.hidden) {
+        close();
+      }
+    });
+  }
+
   setupThemeToggle();
   setupTerminalTabs();
+  setupHeroMotion();
+  setupCommandPalette();
   renderMarquee();
   renderProfile();
   renderServices();
