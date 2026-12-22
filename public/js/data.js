@@ -5,12 +5,14 @@
 // ============================================================
 
 window.PORTFOLIO_DATA = {
-  brand: 'DevStudio',
+  brand: 'Zohidjon.dev',
   owner: {
-    name: 'Sizning Ismingiz',
-    monogram: 'SI',
+    name: 'Zohidjon',
+    monogram: 'ZD',
     role: 'Full-Stack Dasturchi • Telegram Bot & Mini App Mutaxassisi',
+    location: 'O‘zbekiston • Masofaviy',
     availability: 'Yangi buyurtmalar uchun ochiq',
+    responseTime: 'Odatda 15–30 daqiqada javob',
     subtitle:
       'G‘oyadan ishga tushirishgacha to‘liq sikl: zamonaviy veb-loyihalar, avtomatlashtirilgan Telegram botlar, qulay Mini App’lar va tezkor backend tizimlar.',
     aboutParagraphs: [
@@ -18,30 +20,45 @@ window.PORTFOLIO_DATA = {
       'Asosiy maqsadim — sizga shunchaki kod emas, balki mijoz olib keladigan, vaqtingizni tejaydigan va oson kengaytiriladigan tayyor tizim topshirish. Har bir buyurtmadan so‘ng ishga tushirish va texnik yordamda ham yoningizda bo‘laman.',
     ],
     stats: [
-      { value: '30+', label: 'Topshirilgan loyiha' },
-      { value: '15+', label: 'Faol bot va Mini App' },
-      { value: '24/7', label: 'Barqaror backend' },
+      { value: 30, suffix: '+', label: 'Topshirilgan loyiha' },
+      { value: 15, suffix: '+', label: 'Faol bot va Mini App' },
+      { value: 24, suffix: '/7', label: 'Barqaror backend' },
     ],
     highlights: [
-      { title: 'Tez ishga tushirish', text: 'MVP versiyani qisqa muddatda tayyorlab beraman.' },
-      { title: 'To‘lov & API integratsiya', text: 'Click, Payme, Uzum, CRM va Google Sheets.' },
-      { title: 'Toza arxitektura', text: 'Keyinchalik yangi funksiyalar qo‘shish oson.' },
-      { title: 'Doimiy yordam', text: 'Serverga joylash va topshirgandan keyingi qo‘llab-quvvatlash.' },
+      { icon: 'zap', title: 'Tez ishga tushirish', text: 'MVP versiyani qisqa muddatda tayyorlab beraman.' },
+      { icon: 'card', title: 'To‘lov & API integratsiya', text: 'Click, Payme, Uzum, CRM va Google Sheets.' },
+      { icon: 'layers', title: 'Toza arxitektura', text: 'Keyinchalik yangi funksiyalar qo‘shish oson.' },
+      { icon: 'shield', title: 'Doimiy yordam', text: 'Serverga joylash va topshirgandan keyingi qo‘llab-quvvatlash.' },
     ],
   },
 
   contacts: {
     telegramUsername: 'Zohidjon20122012', // "@" belgisiz yozing
     phone: '+998 90 123 45 67',
-    email: 'hello@sizning-domen.uz',
-    location: 'Toshkent, O‘zbekiston (masofaviy ham ishlayman)',
+    email: 'hello@zohidjon.dev',
+    location: 'O‘zbekiston (masofaviy ham ishlayman)',
     workHours: 'Har kuni, 09:00 – 21:00',
-    github: 'https://github.com/sizning_username',
+    github: 'https://github.com/Zohidjon20122012',
   },
 
   // Agar frontend va backend alohida domenda tursa, API manzilini yozing.
   // Bitta serverda tursa '' (bo'sh) qoldiring.
   apiBaseUrl: '',
+
+  marqueeTech: [
+    'Node.js',
+    'React',
+    'Next.js',
+    'Telegram Bot API',
+    'Telegram Mini Apps',
+    'TypeScript',
+    'Python / FastAPI',
+    'PostgreSQL',
+    'Click & Payme',
+    'REST API',
+    'Docker',
+    'Render & VPS',
+  ],
 
   techStack: [
     {
@@ -54,11 +71,11 @@ window.PORTFOLIO_DATA = {
     },
     {
       group: 'Telegram Ekotizimi',
-      items: ['Telegraf / grammY', 'aiogram 3', 'Mini Apps SDK', 'WebApp Auth', 'Inline & Payments'],
+      items: ['Telegraf / grammY', 'aiogram 3', 'Mini Apps SDK', 'WebApp Auth', 'Payments'],
     },
     {
       group: 'Integratsiya & Deploy',
-      items: ['Click / Payme', 'REST API', 'Docker', 'Nginx', 'Linux VPS', 'Git'],
+      items: ['Click / Payme', 'REST API', 'Docker', 'Nginx', 'Render / VPS', 'Git'],
     },
   ],
 
@@ -119,6 +136,7 @@ window.PORTFOLIO_DATA = {
       id: 'proj-1',
       category: 'miniapp',
       categoryLabel: 'Mini App',
+      accent: 'violet',
       title: 'TezFood — Yetkazib berish Mini App',
       summary: 'Telegram ichida ishlaydigan restoran katalogi, savatcha, geo-manzil tanlash va real-vaqt buyurtma kuzatuvi.',
       challenge: 'Mijozlar oddiy bot tugmalarida uzoq menyudan qiynalib, buyurtmani yarim yo‘lda tashlab ketishayotgan edi.',
@@ -131,6 +149,7 @@ window.PORTFOLIO_DATA = {
       id: 'proj-2',
       category: 'bot',
       categoryLabel: 'Telegram bot',
+      accent: 'teal',
       title: 'AvtoService — Navbat va CRM Bot',
       summary: 'Avtomobil servisi uchun onlayn yozilish, usta tanlash, SMS/Telegram eslatma va kunlik tushum hisoboti.',
       challenge: 'Qo‘ng‘iroqlar ko‘pligi sababli yozilishlar chalkashib ketardi va admin har bir mijozni qo‘lda kiritardi.',
@@ -143,6 +162,7 @@ window.PORTFOLIO_DATA = {
       id: 'proj-3',
       category: 'loyiha',
       categoryLabel: 'Loyiha',
+      accent: 'sky',
       title: 'EduTrack — O‘quv markaz platformasi',
       summary: 'Kurslar katalogi, o‘quvchilar kabineti, davomat, uy vazifalari va ota-onalarga Telegram xabarnoma tizimi.',
       challenge: 'Guruhlar soni oshgach, to‘lovlar va davomatni Excel fayllarda nazorat qilish imkonsiz bo‘lib qolgan edi.',
@@ -155,6 +175,7 @@ window.PORTFOLIO_DATA = {
       id: 'proj-4',
       category: 'miniapp',
       categoryLabel: 'Mini App',
+      accent: 'violet',
       title: 'ModaBox — Katalog & Bonus Mini App',
       summary: 'Kiyim-kechak do‘koni uchun rang/o‘lcham tanlash, keshbek tizimi va do‘kon menejeriga avtomatik zakaz yuborish.',
       challenge: 'Instagram’dan kelgan mijozlar narx va o‘lcham so‘rab kutib qolishardi.',
@@ -167,6 +188,7 @@ window.PORTFOLIO_DATA = {
       id: 'proj-5',
       category: 'bot',
       categoryLabel: 'Telegram bot',
+      accent: 'teal',
       title: 'PayGate — Pullik kanal & Obuna Bot',
       summary: 'Yopiq Telegram kanallarga avtomatik kirish berish, obuna muddatini kuzatish va chek/to‘lovni tekshirish tizimi.',
       challenge: 'Obunachilar muddatini qo‘lda kuzatish va guruhdan chiqarish katta vaqt talab qilardi.',
@@ -179,6 +201,7 @@ window.PORTFOLIO_DATA = {
       id: 'proj-6',
       category: 'loyiha',
       categoryLabel: 'Loyiha',
+      accent: 'sky',
       title: 'StroyHub — Qurilish kompaniyasi sayti',
       summary: 'Zamonaviy korporativ sayt, loyiha kalkulyatori va barcha so‘rovlarni Telegram guruhga uzatuvchi backend.',
       challenge: 'Eski sayt mobil telefonlarda sekin ochilar va qoldirilgan arizalar yo‘qolib qolardi.',
@@ -209,6 +232,25 @@ window.PORTFOLIO_DATA = {
       step: '04',
       title: 'Ishga tushirish va yordam',
       text: 'Serverga joylab, Telegram bilan bog‘lab topshiraman va boshlang‘ich davrda texnik yordam beraman.',
+    },
+  ],
+
+  faqs: [
+    {
+      q: 'Narxlar qanday belgilanadi?',
+      a: 'Narx loyiha hajmi, funksiyalar soni va integratsiyalarga (masalan, Click/Payme, CRM, admin panel) qarab kelishiladi. Boshlang‘ich suhbatdan so‘ng aniq va shaffof smeta beraman.',
+    },
+    {
+      q: 'Telegram bot yoki sayt qancha vaqtda tayyor bo‘ladi?',
+      a: 'Oddiy Telegram bot yoki landing sayt odatda 3–7 kun ichida, to‘liq Mini App yoki admin panelli murakkab platformalar 10–21 kun ichida ishga tushiriladi.',
+    },
+    {
+      q: 'To‘lov qanday amalga oshiriladi?',
+      a: 'Odatda bosqichma-bosqich: 30–50% oldindan kelishuv bilan ish boshlanadi, qolgan qismi loyiha testdan o‘tib topshirilgandan keyin to‘lanadi.',
+    },
+    {
+      q: 'Ishga tushirgandan keyin texnik yordam berasizmi?',
+      a: 'Ha. Serverga (Render, VPS yoki domen) joylab berish va topshirgandan keyingi boshlang‘ich qo‘llab-quvvatlash bepul. Keyinchalik yangi funksiyalar qo‘shishda ham yordam beraman.',
     },
   ],
 };
