@@ -5,13 +5,6 @@
   if (!data) return;
 
   const ICONS = {
-    code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><line x1="14" y1="4" x2="10" y2="20"></line></svg>',
-    bot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path><line x1="8" y1="16" x2="8.01" y2="16"></line><line x1="16" y1="16" x2="16.01" y2="16"></line></svg>',
-    app: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line><path d="M9 7h6"></path><path d="M9 11h4"></path></svg>',
-    zap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>',
-    card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>',
-    layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>',
-    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>',
     telegram: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>',
@@ -29,6 +22,10 @@
       .replace(/'/g, '&#39;');
   }
 
+  function pad(n) {
+    return String(n).padStart(2, '0');
+  }
+
   function showToast(message) {
     const toast = document.getElementById('toast');
     if (!toast) return;
@@ -37,7 +34,7 @@
     clearTimeout(showToast._timer);
     showToast._timer = setTimeout(() => {
       toast.hidden = true;
-    }, 2600);
+    }, 2400);
   }
 
   function selectServiceAndScroll(serviceId, prefillText) {
@@ -72,8 +69,8 @@
     });
   }
 
-  function setupShowcaseTabs() {
-    const tabs = document.querySelectorAll('.showcase-tab');
+  function setupTerminalTabs() {
+    const tabs = document.querySelectorAll('.terminal-tab');
     const panes = document.querySelectorAll('.preview-pane');
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
@@ -86,7 +83,6 @@
         panes.forEach((p) => {
           const active = p.getAttribute('data-pane') === target;
           p.hidden = !active;
-          p.classList.toggle('is-active', active);
         });
       });
     });
@@ -102,8 +98,8 @@
   }
 
   function renderProfile() {
-    document.getElementById('brandName').textContent = data.brand;
-    document.getElementById('footerName').textContent = data.brand;
+    document.getElementById('brandName').textContent = data.brand.toLowerCase();
+    document.getElementById('footerName').textContent = data.brand.toLowerCase();
     document.getElementById('heroAvailability').textContent = data.owner.availability;
     document.getElementById('heroSubtitle').textContent = data.owner.subtitle;
     document.getElementById('profileMonogram').textContent = data.owner.monogram;
@@ -130,9 +126,9 @@
 
     document.getElementById('aboutHighlights').innerHTML = data.owner.highlights
       .map(
-        (h) => `
-          <div class="principle-item spotlight-card">
-            <div class="principle-icon">${ICONS[h.icon] || ICONS.zap}</div>
+        (h, i) => `
+          <div class="principle-cell">
+            <span class="principle-idx">${pad(i + 1)}</span>
             <strong>${esc(h.title)}</strong>
             <span>${esc(h.text)}</span>
           </div>`
@@ -142,8 +138,8 @@
     document.getElementById('stackGroups').innerHTML = data.techStack
       .map(
         (group) => `
-          <div>
-            <div class="stack-group__label">${esc(group.group)}</div>
+          <div class="stack-table__row">
+            <div class="stack-table__label">${esc(group.group)}</div>
             <div class="chip-list">
               ${group.items.map((item) => `<span class="chip">${esc(item)}</span>`).join('')}
             </div>
@@ -154,15 +150,15 @@
 
   function animateCounters() {
     const counters = document.querySelectorAll('[data-count]');
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     counters.forEach((el) => {
       const target = Number(el.getAttribute('data-count')) || 0;
       const suffix = el.getAttribute('data-suffix') || '';
-      if (prefersReduced) {
+      if (reduced) {
         el.textContent = `${target}${suffix}`;
         return;
       }
-      const duration = 1100;
+      const duration = 900;
       const start = performance.now();
       const tick = (now) => {
         const progress = Math.min((now - start) / duration, 1);
@@ -178,24 +174,28 @@
     const grid = document.getElementById('servicesGrid');
     grid.innerHTML = data.services
       .map(
-        (srv) => `
-          <article class="service-card spotlight-card reveal ${srv.featured ? 'is-featured' : ''}">
-            ${srv.featured ? '<span class="service-badge">Mashhur</span>' : ''}
-            <div class="service-icon">${ICONS[srv.icon] || ICONS.code}</div>
+        (srv, idx) => `
+          <article class="service-card ${srv.featured ? 'is-featured' : ''}">
+            <div class="service-head">
+              <span class="service-num">${pad(idx + 1)} / ${esc(srv.id)}</span>
+              ${srv.featured ? '<span class="service-tag">Talab yuqori</span>' : ''}
+            </div>
             <h3>${esc(srv.title)}</h3>
             <p class="service-sub">${esc(srv.subtitle)}</p>
             <p class="service-desc">${esc(srv.description)}</p>
             <ul class="service-features">
               ${srv.features.map((f) => `<li>${ICONS.check}<span>${esc(f)}</span></li>`).join('')}
             </ul>
-            <div class="service-meta">
-              <strong>${esc(srv.price)}</strong>
-              <span>${esc(srv.timeline)}</span>
+            <div class="service-footer">
+              <div class="service-price">
+                <strong>${esc(srv.price)}</strong>
+                <span>${esc(srv.timeline)}</span>
+              </div>
+              <button type="button" class="btn ${srv.featured ? 'btn--primary' : 'btn--secondary'} btn--full" data-order-service="${esc(srv.id)}">
+                <span>Buyurtma berish</span>
+                ${ICONS.arrow}
+              </button>
             </div>
-            <button type="button" class="btn ${srv.featured ? 'btn--primary' : 'btn--ghost'} btn--full" data-order-service="${esc(srv.id)}">
-              <span>Buyurtma berish</span>
-              ${ICONS.arrow}
-            </button>
           </article>`
       )
       .join('');
@@ -213,43 +213,27 @@
       filter === 'all' ? data.projects : data.projects.filter((p) => p.category === filter);
 
     grid.innerHTML = items
-      .map((p) => {
-        const catClass =
-          p.category === 'bot'
-            ? 'project-cat project-cat--bot'
-            : p.category === 'miniapp'
-              ? 'project-cat project-cat--miniapp'
-              : 'project-cat';
-        const visualClass = `project-visual project-visual--${esc(p.accent || 'sky')}`;
-        return `
-          <button type="button" class="project-card spotlight-card" data-project-id="${esc(p.id)}">
-            <div class="${visualClass}" aria-hidden="true">
-              <div class="project-card__top">
-                <span class="${catClass}">${esc(p.categoryLabel)}</span>
-                <span class="project-year">${esc(p.year)}</span>
-              </div>
-              <div class="project-visual__mock">
-                <span class="mock-bar" style="width:36%"></span>
-                <span class="mock-bar" style="width:22%"></span>
-                <span class="mock-bar" style="width:14%"></span>
-              </div>
+      .map(
+        (p, idx) => `
+          <button type="button" class="project-card" data-project-id="${esc(p.id)}">
+            <div class="project-meta">
+              <span class="project-case">CASE ${pad(idx + 1)} · ${esc(p.year)}</span>
+              <span class="project-cat">${esc(p.categoryLabel)}</span>
             </div>
-            <div class="project-body">
-              <h3>${esc(p.title)}</h3>
-              <p>${esc(p.summary)}</p>
-              <div class="project-tech">
-                ${p.tech.slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join('')}
-              </div>
-              <span class="project-more">Batafsil ko‘rish ${ICONS.arrow}</span>
+            <h3>${esc(p.title)}</h3>
+            <p>${esc(p.summary)}</p>
+            <span class="project-result">${esc(p.result)}</span>
+            <div class="project-tech">
+              ${p.tech.slice(0, 4).map((t) => `<span>${esc(t)}</span>`).join('')}
             </div>
-          </button>`;
-      })
+            <span class="project-more">case study ${ICONS.arrow}</span>
+          </button>`
+      )
       .join('');
 
     grid.querySelectorAll('[data-project-id]').forEach((card) => {
       card.addEventListener('click', () => openProjectModal(card.getAttribute('data-project-id')));
     });
-    attachSpotlight();
   }
 
   function setupProjectFilters() {
@@ -273,17 +257,11 @@
     if (!project) return;
     const modal = document.getElementById('projectModal');
     const content = document.getElementById('modalContent');
-    const catClass =
-      project.category === 'bot'
-        ? 'project-cat project-cat--bot'
-        : project.category === 'miniapp'
-          ? 'project-cat project-cat--miniapp'
-          : 'project-cat';
 
     content.innerHTML = `
-      <span class="${catClass}">${esc(project.categoryLabel)} • ${esc(project.year)}</span>
+      <span class="mono" style="font-size:0.72rem;color:var(--accent);letter-spacing:0.08em;text-transform:uppercase;">${esc(project.categoryLabel)} · ${esc(project.year)}</span>
       <h3 class="modal-title" id="modalTitle">${esc(project.title)}</h3>
-      <p class="muted">${esc(project.summary)}</p>
+      <p class="muted" style="font-size:0.93rem;">${esc(project.summary)}</p>
 
       <div class="modal-block">
         <h4>Muammo / Vazifa</h4>
@@ -291,7 +269,7 @@
       </div>
 
       <div class="modal-block">
-        <h4>Yechim</h4>
+        <h4>Arxitektura va yechim</h4>
         <p>${esc(project.solution)}</p>
       </div>
 
@@ -345,7 +323,7 @@
     document.getElementById('stepsGrid').innerHTML = data.processSteps
       .map(
         (item) => `
-          <div class="step-card spotlight-card reveal">
+          <div class="step-card">
             <span class="step-num">${esc(item.step)}</span>
             <h3>${esc(item.title)}</h3>
             <p>${esc(item.text)}</p>
@@ -380,28 +358,28 @@
 
     const items = [
       {
-        label: 'Telegram',
+        label: 'telegram',
         value: tgUser ? `@${tgUser}` : 'Kiritilmagan',
         copy: tgUser ? `@${tgUser}` : '',
         href: tgLink,
         icon: 'telegram',
       },
       {
-        label: 'Telefon',
+        label: 'telefon',
         value: data.contacts.phone,
         copy: data.contacts.phone,
         href: `tel:${data.contacts.phone.replace(/\s+/g, '')}`,
         icon: 'phone',
       },
       {
-        label: 'Email',
+        label: 'email',
         value: data.contacts.email,
         copy: data.contacts.email,
         href: `mailto:${data.contacts.email}`,
         icon: 'mail',
       },
       {
-        label: 'Ish vaqti',
+        label: 'ish vaqti',
         value: data.contacts.workHours,
         copy: '',
         href: '',
@@ -417,9 +395,9 @@
           : `<strong>${esc(item.value)}</strong>`;
 
         return `
-          <div class="contact-item">
-            <div class="contact-item__left">
-              <div class="contact-icon">${ICONS[item.icon]}</div>
+          <div class="contact-row">
+            <div class="contact-row__left">
+              <div class="contact-row__icon">${ICONS[item.icon]}</div>
               <div>
                 <small>${esc(item.label)}</small>
                 ${valueHtml}
@@ -427,7 +405,7 @@
             </div>
             ${
               item.copy
-                ? `<button type="button" class="copy-btn" data-copy="${esc(item.copy)}">Nusxa</button>`
+                ? `<button type="button" class="copy-btn" data-copy="${esc(item.copy)}">copy</button>`
                 : ''
             }
           </div>`;
@@ -439,7 +417,7 @@
         const text = btn.getAttribute('data-copy');
         try {
           await navigator.clipboard.writeText(text);
-          showToast(`Nusxa olindi: ${text}`);
+          showToast(`Copied: ${text}`);
         } catch {
           showToast(text);
         }
@@ -448,12 +426,12 @@
 
     const footerLinks = [];
     if (tgUser) {
-      footerLinks.push(`<a href="${esc(tgLink)}" target="_blank" rel="noopener noreferrer">Telegram</a>`);
+      footerLinks.push(`<a href="${esc(tgLink)}" target="_blank" rel="noopener noreferrer">telegram</a>`);
     }
     if (data.contacts.github) {
-      footerLinks.push(`<a href="${esc(data.contacts.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>`);
+      footerLinks.push(`<a href="${esc(data.contacts.github)}" target="_blank" rel="noopener noreferrer">github</a>`);
     }
-    footerLinks.push('<a href="#top">Tepaga</a>');
+    footerLinks.push('<a href="#top">top ↑</a>');
     document.getElementById('footerLinks').innerHTML = footerLinks.join('');
   }
 
@@ -549,19 +527,6 @@
     });
   }
 
-  function attachSpotlight() {
-    if (window.matchMedia('(hover: none)').matches) return;
-    document.querySelectorAll('.spotlight-card').forEach((card) => {
-      if (card.dataset.spotlightBound) return;
-      card.dataset.spotlightBound = '1';
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-      });
-    });
-  }
-
   function setupNavigation() {
     const header = document.querySelector('.site-header');
     const toggle = document.getElementById('menuToggle');
@@ -571,7 +536,7 @@
 
     const onScroll = () => {
       const y = window.scrollY;
-      header.classList.toggle('is-scrolled', y > 18);
+      header.classList.toggle('is-scrolled', y > 10);
       if (fab) fab.classList.toggle('is-visible', y > 360);
       if (progress) {
         const total = document.documentElement.scrollHeight - window.innerHeight;
@@ -610,7 +575,7 @@
             });
           });
         },
-        { rootMargin: '-40% 0px -50% 0px' }
+        { rootMargin: '-38% 0px -52% 0px' }
       );
       sections.forEach((sec) => spy.observe(sec));
     }
@@ -632,14 +597,14 @@
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
     elements.forEach((el) => observer.observe(el));
     animateCounters();
   }
 
   setupThemeToggle();
-  setupShowcaseTabs();
+  setupTerminalTabs();
   renderMarquee();
   renderProfile();
   renderServices();
@@ -650,7 +615,6 @@
   renderFaqs();
   renderContacts();
   setupContactForm();
-  attachSpotlight();
   setupNavigation();
   setupReveal();
 })();

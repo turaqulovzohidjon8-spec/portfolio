@@ -1,340 +1,281 @@
 <!DOCTYPE html>
 <html lang="uz" data-theme="dark">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zohidjon — Veb-loyihalar, Telegram botlar va Mini App yaratish</title>
-  <meta name="description"
-    content="Zohidjon portfoliosi: zamonaviy veb-loyihalar, Telegram botlar va Telegram Mini App'lar ishlab chiqish. Buyurtmalar to‘g‘ridan-to‘g‘ri Telegram’ga yetib boradi." />
-  <meta name="theme-color" content="#07090e" />
-  <meta property="og:title" content="Zohidjon — Loyiha, Telegram bot va Mini App yaratish" />
-  <meta property="og:description"
-    content="Biznesingiz uchun tezkor veb-sayt, avtomatlashtirilgan Telegram bot va zamonaviy Mini App yechimlar." />
+  <title>zohidjon.dev — Veb-loyihalar, Telegram botlar va Mini App</title>
+  <meta name="description" content="Zohidjon portfoliosi: zamonaviy veb-loyihalar, Telegram botlar va Telegram Mini App'lar ishlab chiqish. Buyurtmalar to‘g‘ridan-to‘g‘ri Telegram’ga yetib boradi." />
+  <meta name="theme-color" content="#09090b" />
+  <meta property="og:title" content="zohidjon.dev — Loyiha, Telegram bot va Mini App" />
+  <meta property="og:description" content="Biznesingiz uchun tezkor veb-sayt, avtomatlashtirilgan Telegram bot va zamonaviy Mini App yechimlar." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=3" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css?v=4" />
   <script>
     try {
-      const savedTheme = localStorage.getItem('portfolio-theme');
-      if (savedTheme === 'light' || savedTheme === 'dark') {
-        document.documentElement.setAttribute('data-theme', savedTheme);
+      const saved = localStorage.getItem('portfolio-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
       }
-    } catch { }
+    } catch {}
   </script>
 </head>
-
 <body>
-  <!-- Scroll progress chizig'i -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="bg-dots" aria-hidden="true"></div>
+  <div class="bg-top-glow" aria-hidden="true"></div>
 
-  <!-- Orqa fon atmosferasi -->
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-aurora" aria-hidden="true">
-    <span class="aurora aurora--1"></span>
-    <span class="aurora aurora--2"></span>
-    <span class="aurora aurora--3"></span>
-  </div>
-  <div class="bg-noise" aria-hidden="true"></div>
-
-  <!-- Suzuvchi glass navigatsiya -->
   <header class="site-header" id="top">
-      <div class="container">
-        <div class="header-shell">
-          <a href="#top" class="brand" aria-label="Bosh sahifa">
-            <span class="brand-mark">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
-              </svg>
-            </span>
-            <span class="brand-name" id="brandName">Zohidjon.dev</span>
-          </a>
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Bosh sahifa">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="brandName">zohidjon.dev</span>
+      </a>
 
-            <nav class="nav-links" aria-label="Asosiy menyu" id="mainNav">
-              <a href="#haqimda" data-section="haqimda">Men haqimda</a>
-              <a href="#xizmatlar" data-section="xizmatlar">Xizmatlar</a>
-              <a href="#loyihalar" data-section="loyihalar">Loyihalar</a>
-              <a href="#jarayon" data-section="jarayon">Jarayon</a>
-              <a href="#savollar" data-section="savollar">FAQ</a>
-              <a href="#aloqa" data-section="aloqa">Aloqa</a>
-            </nav>
+      <nav class="nav-links" aria-label="Asosiy menyu" id="mainNav">
+        <a href="#haqimda" data-section="haqimda">Men haqimda</a>
+        <a href="#xizmatlar" data-section="xizmatlar">Xizmatlar</a>
+        <a href="#loyihalar" data-section="loyihalar">Loyihalar</a>
+        <a href="#jarayon" data-section="jarayon">Jarayon</a>
+        <a href="#savollar" data-section="savollar">FAQ</a>
+        <a href="#aloqa" data-section="aloqa">Aloqa</a>
+      </nav>
 
-            <div class="header-actions">
-              <button class="icon-btn" id="themeToggle" type="button" aria-label="Mavzuni almashtirish"
-                title="Mavzuni almashtirish">
-                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="4"></circle>
-                  <path
-                    d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
-                  </path>
-                </svg>
-                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-              </button>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Mavzuni almashtirish" title="Mavzuni almashtirish">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
 
-              <a href="#aloqa" class="btn btn--sm btn--primary header-cta">Buyurtma berish</a>
+        <a href="#aloqa" class="btn btn--sm btn--primary header-cta">Buyurtma berish</a>
 
-              <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menyuni ochish"
-                aria-expanded="false" aria-controls="mobileMenu">
-                <span></span>
-                <span></span>
-                <span></span>
-              </button>
-            </div>
-        </div>
-
-        <div class="mobile-menu" id="mobileMenu" hidden>
-          <a href="#haqimda">Men haqimda</a>
-          <a href="#xizmatlar">Xizmatlar</a>
-          <a href="#loyihalar">Loyihalar</a>
-          <a href="#jarayon">Jarayon</a>
-          <a href="#savollar">FAQ</a>
-          <a href="#aloqa">Aloqa</a>
-            <a href="#aloqa" class="btn btn--primary btn--full">Buyurtma berish</a>
-          </div>
-        </div>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
   </header>
 
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="#haqimda">Men haqimda</a>
+    <a href="#xizmatlar">Xizmatlar</a>
+    <a href="#loyihalar">Loyihalar</a>
+    <a href="#jarayon">Jarayon</a>
+    <a href="#savollar">FAQ</a>
+    <a href="#aloqa">Aloqa</a>
+    <a href="#aloqa" class="btn btn--primary btn--full">Buyurtma berish</a>
+  </div>
+
   <main>
-    <!-- Hero bo'limi -->
-    <section class="hero">
+    <!-- Hero -->
+    <section class="section section--hero">
       <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <div class="status-pill">
+        <div class="reveal">
+          <div class="availability">
             <span class="status-dot" aria-hidden="true"></span>
             <span id="heroAvailability">Yangi buyurtmalar uchun ochiq</span>
           </div>
 
           <h1 class="hero-title">
-            Biznesingiz uchun
-            <span class="text-gradient">loyiha, Telegram bot</span>
-            va <span class="text-gradient">Mini App</span> yarataman
+            <span class="accent-underline">Loyiha</span>, Telegram bot va Mini App tizimlari.
           </h1>
 
           <p class="hero-subtitle" id="heroSubtitle">
-            G‘oyadan ishga tushirishgacha to‘liq sikl: zamonaviy veb-saytlar, avtomatlashtirilgan Telegram botlar, qulay
-            Mini App’lar va ishonchli backend tizimlar.
+            G‘oyadan ishga tushirishgacha to‘liq sikl: zamonaviy veb-loyihalar, avtomatlashtirilgan Telegram botlar, qulay Mini App’lar va tezkor backend tizimlar.
           </p>
 
           <div class="hero-actions">
-            <a href="#aloqa" class="btn btn--primary btn--lg" id="heroOrderBtn">
+            <a href="#aloqa" class="btn btn--primary btn--lg">
               <span>So‘rov yuborish</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
-            <a href="#xizmatlar" class="btn btn--ghost btn--lg">Xizmatlarni ko‘rish</a>
+            <a href="#loyihalar" class="btn btn--secondary btn--lg">Loyihalarni ko‘rish</a>
           </div>
 
-          <div class="hero-stats" id="heroStats"></div>
+          <div class="hero-metrics" id="heroStats"></div>
         </div>
 
-              <!-- O'ng taraf: interaktiv 3-rejimli showcase karta -->
-              <div class="hero-visual reveal" aria-label="Xizmatlar jonli ko‘rinishi">
-                <div class="showcase-card spotlight-card">
-                  <div class="showcase-head">
-                    <div class="window-dots" aria-hidden="true">
-                      <span></span><span></span><span></span>
+        <!-- Senior System Terminal Preview -->
+        <div class="reveal">
+          <div class="terminal">
+            <div class="terminal-bar">
+              <div class="terminal-tabs" role="tablist" aria-label="Tizim ko‘rinishi">
+                <button class="terminal-tab is-active" type="button" role="tab" aria-selected="true" data-preview="bot">telegram</button>
+                <button class="terminal-tab" type="button" role="tab" aria-selected="false" data-preview="miniapp">mini-app</button>
+                <button class="terminal-tab" type="button" role="tab" aria-selected="false" data-preview="api">api</button>
+              </div>
+              <span class="terminal-status">online</span>
+            </div>
+
+            <div class="terminal-body">
+              <div class="preview-pane" data-pane="bot">
+                <div class="tg-header">
+                  <div class="tg-header__left">
+                    <div class="tg-badge-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+                      </svg>
                     </div>
-                    <div class="showcase-tabs" role="tablist" aria-label="Ko‘rinish tanlash">
-                      <button class="showcase-tab is-active" type="button" role="tab" aria-selected="true"
-                        data-preview="bot">Bot</button>
-                      <button class="showcase-tab" type="button" role="tab" aria-selected="false"
-                        data-preview="miniapp">Mini App</button>
-                      <button class="showcase-tab" type="button" role="tab" aria-selected="false"
-                        data-preview="api">API</button>
+                    <div>
+                      <strong>buyurtma_bot</strong>
+                      <span>Telegram webhook • real-time</span>
                     </div>
-                    <span class="live-badge">LIVE</span>
                   </div>
+                  <span class="mono" style="font-size:0.7rem;color:var(--text-dim);">hozir</span>
+                </div>
 
-                    <!-- Tab 1: Telegram Bot xabarnomasi -->
-                    <div class="preview-pane is-active" data-pane="bot">
-                      <div class="tg-preview__bot">
-                        <div class="tg-avatar" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                              d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
-                          </svg>
-                        </div>
-                        <div>
-                          <strong>Buyurtma Bot</strong>
-                          <span>So‘rovlar avtomatik yetib keladi</span>
-                        </div>
-                      </div>
+                <div class="tg-log">
+                  <div class="tg-log__top">
+                    <strong>YANGI BUYURTMA</strong>
+                    <code>#REQ-A482</code>
+                  </div>
+                  <div class="tg-log__rows">
+                    <div><span>xizmat:</span> Telegram Mini App yasash</div>
+                    <div><span>mijoz:</span> Sardor Karimov</div>
+                    <div><span>aloqa:</span> @sardor_biz</div>
+                    <div><span>byudjet:</span> $700 – $1 500</div>
+                  </div>
+                  <p class="tg-log__msg">“Do‘konimiz uchun katalog va Click to‘lovli Mini App kerak.”</p>
+                </div>
+              </div>
 
-                      <div class="tg-bubble">
-                        <div class="tg-bubble__title">
-                          <span>YANGI BUYURTMA</span>
-                          <code>#REQ-A482</code>
-                        </div>
-                        <div class="tg-bubble__rows">
-                          <div><b>Xizmat:</b> Telegram Mini App yasash</div>
-                          <div><b>Ism:</b> Sardor Karimov</div>
-                          <div><b>Aloqa:</b> @sardor_biz</div>
-                          <div><b>Byudjet:</b> $700 – $1 500</div>
-                        </div>
-                        <p class="tg-bubble__note">“Do‘konimiz uchun Telegram ichida ishlaydigan katalog va Click
-                          to‘lovli Mini App kerak.”</p>
-                        <div class="tg-bubble__time">Hoziroq • POST /api/contact → 200 OK</div>
-                      </div>
+              <div class="preview-pane" data-pane="miniapp" hidden>
+                <div class="miniapp-spec">
+                  <div class="miniapp-spec__row">
+                    <div>
+                      <strong>TezFood Mini App</strong>
+                      <small>Telegram WebApp • Katalog + Geo</small>
                     </div>
-
-                    <!-- Tab 2: Telegram Mini App preview -->
-                    <div class="preview-pane" data-pane="miniapp" hidden>
-                      <div class="miniapp-frame">
-                        <div class="miniapp-top">
-                          <span class="miniapp-pill">TezFood Mini App</span>
-                          <span class="miniapp-cart">Savatcha (2)</span>
-                        </div>
-                        <div class="miniapp-item">
-                          <span class="miniapp-thumb miniapp-thumb--a"></span>
-                          <div class="miniapp-info">
-                            <strong>Combo Set Premium</strong>
-                            <span>Yetkazib berish: 25 daqiqa</span>
-                          </div>
-                          <b>89 000</b>
-                        </div>
-                        <div class="miniapp-item">
-                          <span class="miniapp-thumb miniapp-thumb--b"></span>
-                          <div class="miniapp-info">
-                            <strong>Fresh Lemonade</strong>
-                            <span>0.5L • Sovuq ichimlik</span>
-                          </div>
-                          <b>24 000</b>
-                        </div>
-                        <div class="miniapp-cta">
-                          <span>To‘lovga o‘tish • 113 000 so‘m</span>
-                          <span>→</span>
-                        </div>
-                      </div>
+                    <b>2× tez</b>
+                  </div>
+                  <div class="miniapp-spec__row">
+                    <div>
+                      <strong>Combo Set Premium</strong>
+                      <small>Yetkazib berish: 25 daqiqa</small>
                     </div>
-
-                    <!-- Tab 3: Backend API preview -->
-                    <div class="preview-pane" data-pane="api" hidden>
-                      <div class="code-box">
-                        <div class="code-box__bar">POST /api/contact <span class="code-ok">200 OK</span></div>
-                        <pre><code>{
-  <span class="tk-key">"ok"</span>: <span class="tk-bool">true</span>,
-  <span class="tk-key">"id"</span>: <span class="tk-str">"REQ-A482"</span>,
-  <span class="tk-key">"service"</span>: <span class="tk-str">"miniapp"</span>,
-  <span class="tk-key">"telegramSent"</span>: <span class="tk-bool">true</span>,
-  <span class="tk-key">"latencyMs"</span>: <span class="tk-num">142</span>
-}</code></pre>
-                      </div>
+                    <b>89 000</b>
+                  </div>
+                  <div class="miniapp-spec__row">
+                    <div>
+                      <strong>Click / Payme Checkout</strong>
+                      <small>initData HMAC tekshiruvi bilan</small>
                     </div>
-
-                    <div class="flow-tags">
-                      <span>Veb-sayt</span>
-                      <span>Telegram Bot</span>
-                      <span>Mini App</span>
-                      <span>REST API</span>
-                    </div>
+                    <b>113 000</b>
+                  </div>
+                  <div class="miniapp-spec__cta">
+                    <span>Buyurtmani tasdiqlash</span>
+                    <span>→</span>
                   </div>
                 </div>
               </div>
+
+              <div class="preview-pane" data-pane="api" hidden>
+                <pre class="code-view"><code><span class="tk-k">// POST /api/contact</span>
+{
+  <span class="tk-k">"ok"</span>: <span class="tk-b">true</span>,
+  <span class="tk-k">"id"</span>: <span class="tk-s">"REQ-A482"</span>,
+  <span class="tk-k">"service"</span>: <span class="tk-s">"miniapp"</span>,
+  <span class="tk-k">"telegramSent"</span>: <span class="tk-b">true</span>,
+  <span class="tk-k">"latencyMs"</span>: <span class="tk-n">118</span>
+}</code></pre>
+              </div>
+            </div>
+
+            <div class="terminal-foot">
+              <span>POST /api/contact → 200 OK</span>
+              <span>asia-tashkent</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Texnologiyalar marquee lentasi -->
-    <div class="marquee-wrap" aria-label="Ishlatiladigan texnologiyalar">
+    <!-- Tech Marquee -->
+    <div class="stack-strip" aria-label="Texnologiyalar">
       <div class="marquee-track" id="marqueeTrack"></div>
     </div>
 
-    <!-- Men haqimda (Bento Grid) -->
+    <!-- Men haqimda -->
     <section class="section" id="haqimda">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Men haqimda</span>
-          <h2 class="section-title">Tez, toza va biznesga foyda keltiradigan yechimlar</h2>
+          <div class="section-label"><span>01</span> / Men haqimda</div>
+          <h2 class="section-title">Tez, toza va kengaytiriladigan tizimlar</h2>
         </div>
 
-            <div class="bento-grid">
-              <div class="card spotlight-card bento-bio reveal">
-                <div class="profile-row">
-                  <div class="profile-monogram" id="profileMonogram" aria-hidden="true">ZD</div>
-                  <div>
-                    <h3 id="profileName">Zohidjon</h3>
-                    <p class="muted" id="profileRole">Full-Stack Dasturchi • Bot &amp; Mini App Mutaxassisi</p>
-                  </div>
-                </div>
-
-                <div id="aboutParagraphs" class="about-text"></div>
-
-                <div class="meta-strip">
-                  <span class="meta-chip">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                      <circle cx="12" cy="10" r="3"></circle>
-                    </svg>
-                    <span id="profileLocation">O‘zbekiston • Masofaviy</span>
-                  </span>
-                  <span class="meta-chip">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                      stroke-linejoin="round">
-                      <circle cx="12" cy="12" r="10"></circle>
-                      <polyline points="12 6 12 12 16 14"></polyline>
-                    </svg>
-                    <span id="profileResponse">Odatda 15–30 daqiqada javob</span>
-                  </span>
-                </div>
-              </div>
-
-                <div class="card spotlight-card bento-stack reveal">
-                  <h3>Texnologiyalar to‘plami</h3>
-                  <p class="muted stack-intro">Loyiha vazifasiga qarab eng barqaror va tezkor vositalarni tanlayman.</p>
-                  <div class="stack-groups" id="stackGroups"></div>
-                </div>
-
-                <div class="bento-highlights reveal" id="aboutHighlights"></div>
+        <div class="about-grid">
+          <div class="panel reveal">
+            <div class="profile-head">
+              <div class="avatar-monogram" id="profileMonogram" aria-hidden="true">ZD</div>
+              <div>
+                <h3 id="profileName">Zohidjon</h3>
+                <p id="profileRole">Full-Stack Dasturchi • Telegram Bot &amp; Mini App Mutaxassisi</p>
               </div>
             </div>
+
+            <div id="aboutParagraphs" class="about-text"></div>
+
+            <div class="meta-row">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span id="profileLocation">O‘zbekiston • Masofaviy</span>
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span id="profileResponse">Odatda 15–30 daqiqada javob</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="panel reveal">
+            <div class="stack-table" id="stackGroups"></div>
+          </div>
+        </div>
+
+        <div class="principles-matrix reveal" id="aboutHighlights"></div>
+      </div>
     </section>
 
     <!-- Xizmatlar -->
     <section class="section" id="xizmatlar">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Xizmatlar</span>
-          <h2 class="section-title">Qanday loyihalar qilaman?</h2>
-          <p class="section-desc">Har bir xizmat to‘liq backend, xavfsizlik, admin boshqaruv va Telegram xabarnomalari
-            bilan birga topshirilishi mumkin.</p>
+          <div class="section-label"><span>02</span> / Xizmatlar</div>
+          <h2 class="section-title">Qanday yechimlar quraman?</h2>
+          <p class="section-desc">Har bir loyiha to‘liq backend, xavfsizlik, admin boshqaruv va Telegram xabarnomalari bilan birga topshiriladi.</p>
         </div>
 
-        <div class="services-grid" id="servicesGrid"></div>
+        <div class="services-grid reveal" id="servicesGrid"></div>
       </div>
     </section>
 
     <!-- Loyihalar -->
     <section class="section" id="loyihalar">
       <div class="container">
-        <div class="section-head section-head--row reveal">
+        <div class="section-head section-head--split reveal">
           <div>
-            <span class="eyebrow">Portfolio</span>
-            <h2 class="section-title">Namuna loyihalar</h2>
-            <p class="section-desc">Yaratilgan tizim va yechimlar namunasi. Barcha loyihalarni <code
-                class="inline-code">data.js</code> dan osongina almashtira olasiz.</p>
+            <div class="section-label"><span>03</span> / Portfolio</div>
+            <h2 class="section-title">Tanlangan ishlar</h2>
+            <p class="section-desc">Amaliy yechimlar namunasi — barcha loyiha kartalari bosilganda batafsil case-study ochiladi.</p>
           </div>
           <div class="filter-tabs" role="tablist" aria-label="Loyihalarni saralash" id="projectFilters">
-            <button class="filter-tab is-active" data-filter="all" type="button" role="tab"
-              aria-selected="true">Barchasi</button>
-            <button class="filter-tab" data-filter="loyiha" type="button" role="tab"
-              aria-selected="false">Loyihalar</button>
-            <button class="filter-tab" data-filter="bot" type="button" role="tab" aria-selected="false">Telegram
-              bot</button>
-            <button class="filter-tab" data-filter="miniapp" type="button" role="tab" aria-selected="false">Mini
-              App</button>
+            <button class="filter-tab is-active" data-filter="all" type="button" role="tab" aria-selected="true">all</button>
+            <button class="filter-tab" data-filter="loyiha" type="button" role="tab" aria-selected="false">loyiha</button>
+            <button class="filter-tab" data-filter="bot" type="button" role="tab" aria-selected="false">bot</button>
+            <button class="filter-tab" data-filter="miniapp" type="button" role="tab" aria-selected="false">mini-app</button>
           </div>
         </div>
 
@@ -346,154 +287,141 @@
     <section class="section" id="jarayon">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow">Ish jarayoni</span>
-          <h2 class="section-title">Buyurtmadan ishga tushirishgacha 4 bosqich</h2>
+          <div class="section-label"><span>04</span> / Jarayon</div>
+          <h2 class="section-title">Tahlildan ishga tushirishgacha</h2>
         </div>
 
-        <div class="steps-grid" id="stepsGrid"></div>
+        <div class="steps-grid reveal" id="stepsGrid"></div>
       </div>
     </section>
 
-    <!-- Ko'p beriladigan savollar (FAQ) -->
+    <!-- FAQ -->
     <section class="section" id="savollar">
       <div class="container">
         <div class="faq-layout">
           <div class="section-head reveal">
-            <span class="eyebrow">Savol-javob</span>
-            <h2 class="section-title">Ko‘p so‘raladigan savollar</h2>
-            <p class="section-desc">Narx, muddat va ishga tushirish bo‘yicha asosiy savollarga qisqa javoblar.</p>
+            <div class="section-label"><span>05</span> / FAQ</div>
+            <h2 class="section-title">Ko‘p beriladigan savollar</h2>
+            <p class="section-desc">Narx, muddat, to‘lov va topshirishdan keyingi yordam haqida qisqacha.</p>
           </div>
           <div class="faq-list reveal" id="faqList"></div>
         </div>
       </div>
     </section>
 
-    <!-- Aloqa va Telegram buyurtma formasi -->
+    <!-- Aloqa -->
     <section class="section section--contact" id="aloqa">
       <div class="container">
         <div class="contact-layout">
-          <div class="contact-info reveal">
-            <span class="eyebrow">Aloqa</span>
-            <h2 class="section-title">Loyihangizni muhokama qilamizmi?</h2>
+          <div class="reveal">
+            <div class="section-label"><span>06</span> / Aloqa</div>
+            <h2 class="section-title">Loyihangizni boshlaymizmi?</h2>
             <p class="section-desc">
-              Formani to‘ldiring — so‘rovingiz soniyalar ichida to‘g‘ridan-to‘g‘ri mening Telegram’imga yetib boradi.
-              Odatda 15–30 daqiqa ichida javob beraman.
+              Formani to‘ldiring — so‘rov soniyalar ichida to‘g‘ridan-to‘g‘ri Telegram’imga yetib boradi.
             </p>
 
-            <div class="contact-cards" id="contactCards"></div>
+            <div class="contact-list" id="contactCards"></div>
 
-            <div class="direct-note">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
+            <div class="security-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                 <path d="m9 12 2 2 4-4"></path>
               </svg>
-              <span>Ma’lumotlaringiz xavfsiz uzatiladi va uchinchi shaxslarga berilmaydi.</span>
+              <span>Ma’lumotlaringiz himoyalangan va uchinchi shaxslarga berilmaydi.</span>
             </div>
           </div>
 
-            <div class="card spotlight-card form-card reveal">
-              <form id="contactForm" novalidate>
-                <!-- Spamga qarshi yashirin maydon (honeypot) -->
-                <div class="hp-field" aria-hidden="true">
-                  <label for="website">Website</label>
-                  <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
-                </div>
+          <div class="form-card reveal">
+            <form id="contactForm" novalidate>
+              <div class="hp-field" aria-hidden="true">
+                <label for="website">Website</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
 
-                <div class="form-row-2">
-                  <div class="field">
-                    <label for="nameInput">Ismingiz <span class="req">*</span></label>
-                    <input type="text" id="nameInput" name="name" placeholder="Masalan: Azizbek" required minlength="2"
-                      maxlength="80" autocomplete="name" />
-                  </div>
-
-                  <div class="field">
-                    <label for="contactInput">Telefon yoki Telegram <span class="req">*</span></label>
-                    <input type="text" id="contactInput" name="contact" placeholder="@username yoki +998 90 123 45 67"
-                      required minlength="3" maxlength="100" />
-                  </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="nameInput">Ismingiz <span class="req">*</span></label>
+                  <input type="text" id="nameInput" name="name" placeholder="Masalan: Azizbek" required minlength="2" maxlength="80" autocomplete="name" />
                 </div>
 
                 <div class="field">
-                  <span class="field-label">Xizmat turi <span class="req">*</span></span>
-                  <div class="service-pills" id="servicePills" role="radiogroup" aria-label="Xizmat turini tanlang">
-                    <label class="pill-option">
-                      <input type="radio" name="service" value="loyiha" checked />
-                      <span>Loyiha yasash</span>
-                    </label>
-                    <label class="pill-option">
-                      <input type="radio" name="service" value="bot" />
-                      <span>Telegram bot</span>
-                    </label>
-                    <label class="pill-option">
-                      <input type="radio" name="service" value="miniapp" />
-                      <span>Mini App</span>
-                    </label>
-                    <label class="pill-option">
-                      <input type="radio" name="service" value="kompleks" />
-                      <span>Kompleks yechim</span>
-                    </label>
-                  </div>
+                  <label for="contactInput">Telefon / Telegram <span class="req">*</span></label>
+                  <input type="text" id="contactInput" name="contact" placeholder="@username yoki +998..." required minlength="3" maxlength="100" />
                 </div>
+              </div>
 
-                <div class="field">
-                  <label for="budgetSelect">Taxminiy byudjet</label>
-                  <select id="budgetSelect" name="budget">
-                    <option value="kelishamiz">Kelishamiz (aniq emas)</option>
-                    <option value="100-300">$100 – $300</option>
-                    <option value="300-700">$300 – $700</option>
-                    <option value="700-1500">$700 – $1 500</option>
-                    <option value="1500+">$1 500+</option>
-                  </select>
+              <div class="field">
+                <span class="field-label">Xizmat turi <span class="req">*</span></span>
+                <div class="service-pills" role="radiogroup" aria-label="Xizmat turini tanlang">
+                  <label class="pill-option">
+                    <input type="radio" name="service" value="loyiha" checked />
+                    <span>Loyiha yasash</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="service" value="bot" />
+                    <span>Telegram bot</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="service" value="miniapp" />
+                    <span>Mini App</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="service" value="kompleks" />
+                    <span>Kompleks yechim</span>
+                  </label>
                 </div>
+              </div>
 
-                <div class="field">
-                  <label for="messageInput">Loyiha haqida qisqacha <span class="req">*</span></label>
-                  <textarea id="messageInput" name="message" rows="4" required minlength="8" maxlength="2000"
-                    placeholder="Qanday sayt, bot yoki Mini App kerakligini qisqacha yozing (funksiyalar, muddat va h.k.)..."></textarea>
-                </div>
+              <div class="field">
+                <label for="budgetSelect">Taxminiy byudjet</label>
+                <select id="budgetSelect" name="budget">
+                  <option value="kelishamiz">Kelishamiz (aniq emas)</option>
+                  <option value="100-300">$100 – $300</option>
+                  <option value="300-700">$300 – $700</option>
+                  <option value="700-1500">$700 – $1 500</option>
+                  <option value="1500+">$1 500+</option>
+                </select>
+              </div>
 
-                <button type="submit" class="btn btn--primary btn--lg btn--full" id="submitBtn">
-                  <span class="btn-label">Telegram’ga so‘rov yuborish</span>
-                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path
-                      d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
-                  </svg>
-                  <span class="spinner" aria-hidden="true"></span>
-                </button>
+              <div class="field">
+                <label for="messageInput">Loyiha tafsilotlari <span class="req">*</span></label>
+                <textarea id="messageInput" name="message" rows="4" required minlength="8" maxlength="2000" placeholder="Qanday sayt, bot yoki Mini App kerakligini qisqacha yozing..."></textarea>
+              </div>
 
-                <div class="form-feedback" id="formFeedback" role="status" aria-live="polite" hidden></div>
-              </form>
-            </div>
+              <button type="submit" class="btn btn--primary btn--lg btn--full" id="submitBtn">
+                <span class="btn-label">Telegram’ga yuborish</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+                </svg>
+                <span class="spinner" aria-hidden="true"></span>
+              </button>
+
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite" hidden></div>
+            </form>
           </div>
         </div>
+      </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="currentYear">2026</span> <span id="footerName">Zohidjon.dev</span>. Barcha huquqlar
-        himoyalangan.</p>
+      <p>&copy; <span id="currentYear">2026</span> <span id="footerName">zohidjon.dev</span></p>
       <div class="footer-links" id="footerLinks"></div>
     </div>
   </footer>
 
-  <!-- Tezkor Telegram tugmasi -->
-  <a href="https://t.me/Zohidjon20122012" target="_blank" rel="noopener noreferrer" class="fab-tg" id="fabTelegram"
-    aria-label="Telegram’da yozish">
+  <a href="https://t.me/Zohidjon20122012" target="_blank" rel="noopener noreferrer" class="fab-tg" id="fabTelegram" aria-label="Telegram’da yozish">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path
-        d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
+      <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
     </svg>
     <span>Telegram</span>
   </a>
 
-  <!-- Loyiha tafsilotlari modali -->
   <div class="modal-backdrop" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
       <button class="modal-close" id="modalClose" type="button" aria-label="Oynani yopish">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -502,11 +430,9 @@
     </div>
   </div>
 
-  <!-- Kichik toast bildirishnomasi -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="/js/data.js?v=3"></script>
-  <script src="/js/app.js?v=3"></script>
+  <script src="/js/data.js?v=4"></script>
+  <script src="/js/app.js?v=4"></script>
 </body>
-
 </html>
