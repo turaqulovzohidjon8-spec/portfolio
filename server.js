@@ -551,3 +551,12 @@ server.listen(PORT, HOST, () => {
   console.log(`Telegram integratsiya: ${tgStatus}`);
   console.log(`Admin API (/api/inquiries): ${ADMIN_TOKEN ? 'FAOL' : 'OCHIQ EMAS (ADMIN_TOKEN yo‘q)'}\n`);
 });
+
+function shutdown(signal) {
+  console.log(`\n${signal} qabul qilindi. Server yopilmoqda...`);
+  server.close(() => process.exit(0));
+  setTimeout(() => process.exit(1), 5000).unref();
+}
+
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
