@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-telegram-backend",
+  "version": "1.0.0",
+  "description": "Shaxsiy portfolio sayti va Telegram orqali buyurtma qabul qiluvchi Node.js backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test:telegram": "node test-telegram.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
