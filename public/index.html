@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css?v=6" />
+  <link rel="stylesheet" href="/css/styles.css?v=7" />
   <script>
     try {
       const saved = localStorage.getItem('portfolio-theme');
@@ -88,6 +88,12 @@
   <main>
     <!-- Hero -->
     <section class="section section--hero" id="heroSection">
+      <canvas class="hero-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+      <div class="hero-orbs" aria-hidden="true">
+        <span class="orb orb--1"></span>
+        <span class="orb orb--2"></span>
+        <span class="orb orb--3"></span>
+      </div>
       <div class="hero-blueprint" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="reveal">
@@ -96,8 +102,12 @@
             <span id="heroAvailability">Yangi buyurtmalar uchun ochiq</span>
           </div>
 
-          <h1 class="hero-title">
-            <span class="accent-underline">Loyiha</span>, Telegram bot va Mini App tizimlari.
+          <h1 class="hero-title hero-enter">
+            Biznesingiz uchun
+            <span class="typed-line">
+              <span class="typed-text" id="typedText">Telegram botlar</span><span class="typed-cursor" aria-hidden="true"></span>
+            </span>
+            yarataman.
           </h1>
 
           <p class="hero-subtitle" id="heroSubtitle">
@@ -119,8 +129,16 @@
         </div>
 
         <!-- Senior System Terminal Preview -->
-        <div class="reveal">
-          <div class="terminal" id="heroTerminal">
+        <div class="hero-visual-wrap reveal reveal--right">
+          <div class="float-chip float-chip--top" aria-hidden="true">
+            <span class="float-dot"></span>
+            <span>+1 yangi buyurtma</span>
+          </div>
+          <div class="float-chip float-chip--bottom" aria-hidden="true">
+            <span class="mono" style="color:var(--accent);">200 OK</span>
+            <span>Telegram’ga yuborildi</span>
+          </div>
+          <div class="terminal terminal--beam" id="heroTerminal">
             <div class="terminal-bar">
               <div class="terminal-tabs" role="tablist" aria-label="Tizim ko‘rinishi">
                 <button class="terminal-tab is-active" type="button" role="tab" aria-selected="true" data-preview="bot">telegram</button>
@@ -445,7 +463,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="/js/data.js?v=6"></script>
-  <script src="/js/app.js?v=6"></script>
+  <script src="/js/data.js?v=7"></script>
+  <script src="/js/app.js?v=7"></script>
 </body>
 </html>

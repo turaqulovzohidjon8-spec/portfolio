@@ -683,10 +683,156 @@
     });
   }
 
+  // Typewriter cycling hero headline
+  function setupTypewriter() {
+    const el = document.getElementById('typedText');
+    if (!el) return;
+    const phrases = [
+      'Telegram botlar',
+      'Mini App ilovalar',
+      'veb-loyihalar',
+      'backend & API',
+    ];
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.textContent = phrases[0];
+      return;
+    }
+
+    let phraseIdx = 0;
+    let charIdx = phrases[0].length;
+    let deleting = true;
+
+    function tick() {
+      const current = phrases[phraseIdx];
+      if (!deleting) {
+        charIdx += 1;
+        el.textContent = current.slice(0, charIdx);
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(tick, 1800);
+          return;
+        }
+        setTimeout(tick, 75);
+      } else {
+        charIdx -= 1;
+        el.textContent = current.slice(0, charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          phraseIdx = (phraseIdx + 1) % phrases.length;
+          setTimeout(tick, 280);
+          return;
+        }
+        setTimeout(tick, 42);
+      }
+    }
+
+    setTimeout(tick, 1600);
+  }
+
+  // Interactive Hero Particle Constellation Canvas
+  function setupParticles() {
+    const canvas = document.getElementById('particleCanvas');
+    if (!canvas) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    const mouse = { x: -9999, y: -9999 };
+    const COUNT = window.innerWidth < 768 ? 28 : 54;
+    const LINK_DIST = 128;
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function init() {
+      resize();
+      particles = Array.from({ length: COUNT }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 1.8 + 0.9,
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const dotColor = isLight ? 'rgba(5, 150, 105, 0.45)' : 'rgba(52, 211, 153, 0.55)';
+      const lineRgb = isLight ? '5, 150, 105' : '45, 212, 191';
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        const mdx = p.x - mouse.x;
+        const mdy = p.y - mouse.y;
+        const mDist = Math.hypot(mdx, mdy);
+        if (mDist < 130 && mDist > 0) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - mDist / 130) * 0.28})`;
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = dotColor;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dist = Math.hypot(p.x - q.x, p.y - q.y);
+          if (dist < LINK_DIST) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / LINK_DIST) * 0.16})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    canvas.parentElement.addEventListener('pointermove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+    canvas.parentElement.addEventListener('pointerleave', () => {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    });
+    window.addEventListener('resize', resize, { passive: true });
+
+    init();
+    draw();
+  }
+
   setupThemeToggle();
   setupTerminalTabs();
   setupHeroMotion();
   setupCommandPalette();
+  setupTypewriter();
+  setupParticles();
   renderMarquee();
   renderProfile();
   renderServices();
